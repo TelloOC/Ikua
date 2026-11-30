@@ -209,7 +209,7 @@ export const animalsList = [
     spanish: "Otorongo / Tigre (Jaguar)",
     scientific: "Panthera onca",
     category: "Felino amazónico",
-    image: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/aimanta.jpg",
     description: "El felino más imponente de la Amazonía peruana, registrado en el diccionario como 'aɨmanta' y 'yawara parawa'.",
     lore: "En los relatos tradicionales del monte ('ɨwɨrati'), representa la fuerza y el respeto por la selva.",
     curiosity: "Nada con agilidad en los ríos amazónicos y se desplaza tanto en tierra como en orillas."
@@ -221,7 +221,7 @@ export const animalsList = [
     spanish: "Bufeo Colorado (Delfín Rosado)",
     scientific: "Inia geoffrensis",
     category: "Fauna fluvial",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/ipirawira.jpg",
     description: "El delfín de agua dulce de las cochas ('ɨpatsu') y caños ('tɨmatsa'). El diccionario distingue 'ipirawira pɨtani' (colorado) e 'ipirawira tsawe' (cenizo).",
     lore: "Figura central de los relatos fluviales amazónicos ('ɨmɨntsara') sobre los seres encantados del agua ('karuara').",
     curiosity: "Posee vértebras cervicales libres, lo que le permite girar la cabeza entre las raíces inundadas."
@@ -233,7 +233,7 @@ export const animalsList = [
     spanish: "Guacamayo",
     scientific: "Ara macao",
     category: "Ave amazónica",
-    image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/arara.jpg",
     description: "Ave emblemática del dosel amazónico. El diccionario registra 'arara pɨtani' (guacamayo rojo) y 'arara tsenepuka' (guacamayo azul).",
     lore: "Vuela en parejas sobre los aguajales ('mɨrɨti') y las copas de los árboles altos ('ɨwɨra').",
     curiosity: "Su pico posee gran fuerza para abrir semillas y frutos duros de palmeras amazónicas."
@@ -245,7 +245,7 @@ export const animalsList = [
     spanish: "Paiche (Gigante del Río)",
     scientific: "Arapaima gigas",
     category: "Pez de agua dulce",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/iwatsu.jpg",
     description: "El pez de escamas más grande de los ríos y cochas amazónicas, nombrado 'iwatsu' en Kukama-Kukamiria.",
     lore: "Alimento fundamental y símbolo de abundancia en las cochas ('ɨpatsu') de Loreto.",
     curiosity: "Necesita salir a la superficie del agua ('uni') para respirar aire cada 15 a 20 minutos."
@@ -257,7 +257,7 @@ export const animalsList = [
     spanish: "Taricaya / Charapa",
     scientific: "Podocnemis unifilis / expansa",
     category: "Reptil fluvial",
-    image: "https://images.unsplash.com/photo-1508817628294-5a453fa0b8fb?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/tarikaya.jpg",
     description: "Tortugas acuáticas de las playas del Marañón y Ucayali ('tarikaya' y 'puka'; la tortuga terrestre motelo es 'yawati').",
     lore: "Las comunidades Kukama participan activamente en el cuidado y conservación de sus playas de anidación.",
     curiosity: "Sus nidadas en las playas de arena requieren protección frente a crecidas tempranas del río."
@@ -269,7 +269,7 @@ export const animalsList = [
     spanish: "Sachavaca / Tapir",
     scientific: "Tapirus terrestris",
     category: "Mamífero del monte",
-    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/tapira.jpg",
     description: "El mayor mamífero terrestre de la selva amazónica peruana, gran nadador y dispersor de semillas.",
     lore: "Habita en lo profundo del monte ('ɨwɨrati') y cruza con destreza quebradas y caños.",
     curiosity: "Su labio superior flexible funciona como una pequeña trompa para tomar hojas y frutos."
@@ -281,7 +281,7 @@ export const animalsList = [
     spanish: "Mono Choro",
     scientific: "Lagothrix lagothricha",
     category: "Primate amazónico",
-    image: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/arawata.jpg",
     description: "Primate de cola prensil que habita las copas de los árboles. El diccionario también registra 'akɨkɨ' (mono coto) y 'kuwata' (maquisapa).",
     lore: "Acompaña el paisaje sonoro del bosque alto en las mañanas de la selva.",
     curiosity: "Su cola prensil puede sostener todo el peso de su cuerpo mientras se alimenta en las ramas."
@@ -293,7 +293,7 @@ export const animalsList = [
     spanish: "Tucán / Pinsha",
     scientific: "Ramphastos tucanus",
     category: "Ave frugívora",
-    image: "https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=800&q=80",
+    image: "/images/animals/piyakui.jpg",
     description: "Reconocido por su pico grande y liviano. En el diccionario figuran 'piyakui' (tucán) y 'aratsari' (tucán pequeño / pinsha).",
     lore: "Dispersa semillas de frutos silvestres por toda la espesura del bosque.",
     curiosity: "Su pico contiene una red de vasos sanguíneos que ayuda a regular su temperatura corporal."
@@ -322,7 +322,7 @@ export const storiesData = [
     kokamaTitle: "Ipirawira pɨtani · Karuara",
     badge: "Relato Fluvial (Ɨmɨntsara)",
     river: "Río Marañón / Loreto",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    image: "/images/stories/bufeo-colorado.jpg",
     summary: "En los relatos tradicionales ('ɨmɨntsara'), el bufeo colorado ('ipirawira pɨtani') y los 'karuara' habitan las profundidades del río y las cochas.",
     kokamaExcerpt: "Ipirawira pɨtani · Parana · Ɨpatsu · Karuara · Ipira mama",
     spanishExcerpt: "Vocablos del relato en el diccionario: ipirawira pɨtani (bufeo colorado), parana (río), ɨpatsu (cocha), karuara (yacuruna), ipira mama (sirena).",
@@ -349,7 +349,7 @@ Quien navega en su canoa ('ɨara') con su remo ('yapukita') debe guardar respeto
     kokamaTitle: "Parana mama / Uni mama",
     badge: "Guardián de las Cochas",
     river: "Río Ucayali / Pacaya Samiria",
-    image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/stories/yacumama.jpg",
     summary: "La gran madre protectora de los ríos ('parana mama') y del agua ('uni mama'), ligada a la anaconda ('ɨwɨrati tsukuri') y al cuidado de los peces.",
     kokamaExcerpt: "Parana mama · Uni mama · Ɨwɨrati tsukuri · Iwatsu · Tarikaya",
     spanishExcerpt: "Vocablos del relato: parana mama / uni mama (yacumama), ɨwɨrati tsukuri (anaconda), iwatsu (paiche), tarikaya (taricaya).",
@@ -375,7 +375,7 @@ Los mayores enseñan que debemos tomar del río solo lo necesario y cuidar la li
     kokamaTitle: "Ɨwɨrati · Uruta",
     badge: "Tradición del Bosque",
     river: "Cuencas de Nauta y Requena",
-    image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/stories/selva-viva.jpg",
     summary: "El canto nocturno del ave 'uruta' (ayaymama) en la espesura del monte ('ɨwɨrati') y la relación espiritual con los árboles ('ɨwɨra').",
     kokamaExcerpt: "Ɨwɨrati · Ɨwɨra · Uruta · Aɨmanta · Tapira",
     spanishExcerpt: "Vocablos del relato: ɨwɨrati (selva/monte), ɨwɨra (árbol), uruta (ayaymama), aɨmanta (otorongo), tapira (sachavaca).",
@@ -401,7 +401,7 @@ Escuchar sus sonidos es recordar los relatos ('ɨmɨntsara') transmitidos por la
     kokamaTitle: "Wayuri · Ikuan · Ritama",
     badge: "Vida Comunitaria",
     river: "Loreto, Perú",
-    image: "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/stories/sabiduria-comunidad.jpg",
     summary: "El trabajo colectivo ('wayuri') en la chacra ('ku') y la transmisión de la lengua por los sabios ('ikuan') en la comunidad ('ritama').",
     kokamaExcerpt: "Wayuri · Ikuan · Ritama · Ku · Kaitsuma · Yutsurpaki",
     spanishExcerpt: "Vocablos del relato: wayuri (minga), ikuan (sabio), ritama (comunidad), ku (chacra), kaitsuma (masato), yutsurpaki (gracias).",
@@ -493,7 +493,7 @@ export const cultureInfo = [
     title: "La Gente del Agua y la Canoa (Ɨara)",
     tag: "Origen Histórico",
     icon: "🛶",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    image: "/images/culture/historia.jpg",
     content: "Los Kukama-Kukamiria son descendientes de grandes navegantes de la familia lingüística Tupí-Guaraní asentados en las llanuras aluviales de Loreto, a lo largo de los ríos ('parana') Marañón, Ucayali, Huallaga, Tigre y Amazonas ('parana nuan').",
     highlights: [
       "Navegación tradicional en canoa ('ɨara') con remo ('yapukita')",
@@ -506,7 +506,7 @@ export const cultureInfo = [
     title: "El Agua, los Karuara y la Selva (Ɨwɨrati)",
     tag: "Cosmovisión Fluvial",
     icon: "🌊",
-    image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/culture/cosmovision.jpg",
     content: "En la tradición oral ('ɨmɨntsara') Kukama-Kukamiria, el agua ('uni') y el río ('parana') están habitados por seres espirituales como los 'karuara' (yacurunas), la 'ipira mama' (sirena) y la 'parana mama' o 'uni mama' (yacumama).",
     highlights: [
       "El agua ('uni') y los árboles ('ɨwɨra') requieren respeto comunitario",
@@ -519,7 +519,7 @@ export const cultureInfo = [
     title: "Habla Femenina (DF) y Masculina (DM)",
     tag: "Rasgo Lingüístico Único",
     icon: "🗣️",
-    image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+    image: "/images/culture/lengua.jpg",
     content: "Una característica fascinante del Kukama-Kukamiria documentada en el diccionario es la distinción entre el discurso femenino (DF) y el masculino (DM) en pronombres y demostrativos.",
     highlights: [
       "Primera persona 'yo': 'tsa / etse' (DF) frente a 'ta' (DM)",
@@ -532,7 +532,7 @@ export const cultureInfo = [
     title: "El Renacer de la Lengua: Juventud y Sabios",
     tag: "Resistencia Cultural",
     icon: "📻",
-    image: "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/culture/revitalizacion.jpg",
     content: "Hoy en día, escuelas de Educación Intercultural Bilingüe (EIB), proyectos como FORMABIAP y AIDESEP, radios comunitarias como Radio Ucamara en Nauta y herramientas digitales como Ikua impulsan la enseñanza del Kukama-Kukamiria.",
     highlights: [
       "Uso de materiales oficiales como el Diccionario Kukama-Kukamiria * Castellano",

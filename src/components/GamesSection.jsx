@@ -6,6 +6,7 @@ import {
   soundMysteryData 
 } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
+import { useViewport } from '../hooks/useViewport';
 
 // Generador de cartas para el juego de memoria
 function generateMemoryCards() {
@@ -31,6 +32,8 @@ function generateMemoryCards() {
 }
 
 export default function GamesSection() {
+  const viewport = useViewport();
+  const isMobile = viewport === 'mobile';
   const [activeTab, setActiveTab] = useState('trivia'); // 'trivia', 'memoria', 'rio', 'frases', 'sonidos'
 
   // --- 1. Estado Trivia ---
@@ -315,9 +318,13 @@ export default function GamesSection() {
     <section id="juegos" className="section-container games-section">
       <div className="section-header">
         <span className="section-eyebrow">Entretenimiento Educativo</span>
-        <h2 className="section-title">5 Minijuegos Interactivos de la Selva</h2>
+        <h2 className="section-title">
+          {isMobile ? 'Juegos en Kokama' : '5 Minijuegos Interactivos de la Selva'}
+        </h2>
         <p className="section-subtitle">
-          Aprende vocabulario, entrena tu agilidad mental y conéctate con los relatos ancestrales a través de desafíos dinámicos.
+          {isMobile
+            ? 'Practica vocabulario y sonidos jugando con retos rápidos.'
+            : 'Aprende vocabulario, entrena tu agilidad mental y conéctate con los relatos ancestrales a través de desafíos dinámicos.'}
         </p>
       </div>
 

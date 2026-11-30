@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { categoriesData } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
+import { useViewport } from '../hooks/useViewport';
 import LearnDetailSection from './LearnDetailSection';
+import MobileExpandableText from './MobileExpandableText';
 
 export default function LearnSection() {
+  const viewport = useViewport();
+  const isMobile = viewport === 'mobile';
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
 
   const handleCardClick = (catId) => {
@@ -32,17 +36,43 @@ export default function LearnSection() {
     <section id="aprender" className="section-container learn-main-section">
       <div className="section-header">
         <span className="section-eyebrow">Módulos Didácticos</span>
-        <h2 className="section-title">Estructura de Aprendizaje Kokama</h2>
+        <h2 className="section-title">
+          {isMobile ? 'Módulos de Aprendizaje' : 'Estructura de Aprendizaje Kokama'}
+        </h2>
         <p className="section-subtitle">
-          Selecciona cualquiera de los módulos didácticos para interactuar directamente con su 
-          contenido interno: tarjetas didácticas 3D, audios fonéticos, mini retos y catálogo de vocabulario.
+          {isMobile
+            ? 'Toca un módulo para practicar vocabulario, audios y tarjetas 3D.'
+            : 'Selecciona cualquiera de los módulos didácticos para interactuar directamente con su contenido interno: tarjetas didácticas 3D, audios fonéticos, mini retos y catálogo de vocabulario.'}
         </p>
       </div>
 
-      {/* 4 Category Cards acting as the interactive module selector */}
-      <div className="category-cards-grid">
+      {/* 4 Category Cards: compact horizontal list on mobile, 4-col grid on tablet/desktop */}
+      <div className={isMobile ? 'mobile-learn-list' : 'category-cards-grid'}>
         {categoriesData.map((cat) => {
           const isSelected = selectedCategoryId === cat.id;
+          if (isMobile) {
+            return (
+              <button
+                key={cat.id}
+                className={`mobile-learn-card ${isSelected ? 'selected' : ''}`}
+                onClick={() => handleCardClick(cat.id)}
+              >
+                <span className="mobile-learn-icon">{cat.icon}</span>
+                <div className="mobile-learn-body">
+                  <div className="mobile-learn-meta">
+                    <span className="mobile-learn-badge">{cat.badge}</span>
+                    <span className="mobile-learn-count">{cat.count}</span>
+                  </div>
+                  <h3 className="mobile-learn-title">{cat.title}</h3>
+                  <span className="mobile-learn-sub">{cat.subtitle}</span>
+                  <p className="mobile-learn-desc">
+                    <MobileExpandableText text={cat.description} maxChars={68} />
+                  </p>
+                </div>
+                <span className="mobile-learn-arrow">{isSelected ? '▲' : '➔'}</span>
+              </button>
+            );
+          }
           return (
             <div
               key={cat.id}

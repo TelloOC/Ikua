@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { sounds } from '../utils/soundEngine';
+import { useViewport } from '../hooks/useViewport';
+import MobileExpandableText from './MobileExpandableText';
 
 export default function LanguageInfo() {
+  const viewport = useViewport();
+  const isMobile = viewport === 'mobile';
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -13,7 +17,7 @@ export default function LanguageInfo() {
       badge: '📊 Cifras Oficiales INEI & MinCul',
       title: 'La Realidad en Cifras: Una Lengua en Alerta Crítica',
       subtitle: 'Censo Nacional 2017 & Base de Datos de Pueblos Indígenas (BDPI - Perú)',
-      image: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80',
+      image: '/images/info/estadisticas.jpg',
       tagline: 'Solo el 4.5% de la población étnica habla la lengua con fluidez — y casi todos son abuelos',
       statNumbers: [
         { val: '10,762', lbl: 'Personas autoidentificadas como Kukama-Kukamiria (Censo Nacional 2017 — INEI)', icon: '👥' },
@@ -37,7 +41,7 @@ export default function LanguageInfo() {
       badge: '🚨 Emergencia Cultural y Humana',
       title: '¿Por Qué es un Problema Crucial que se Debe Resolver?',
       subtitle: 'La pérdida de una lengua no es solo un asunto de palabras, es la muerte de un universo',
-      image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80',
+      image: '/images/info/por-que-resolver.jpg',
       tagline: 'Cuando muere un idioma, se extingue una biblioteca viviente irreemplazable',
       highlights: [
         { icon: '🌿', title: 'Pérdida de la Farmacia Botánica', desc: 'Cientos de plantas medicinales amazónicas solo existen con su nombre, dosis y uso espiritual en Kokama. La ciencia moderna aún no ha descifrado muchas de ellas.' },
@@ -51,26 +55,11 @@ export default function LanguageInfo() {
       }
     },
     {
-      id: 'falta-educacion',
-      badge: '🏫 Emergencia en las Aulas',
-      title: 'La Falta de Educación: La Brecha de la EIB en Loreto',
-      subtitle: 'Menos del 25% de escuelas en territorio Kokama cuentan con docentes bilingües capacitados',
-      image: 'https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=1000&q=80',
-      tagline: 'Aulas rurales donde el idioma de los abuelos está ausente en la pizarra',
-      highlights: [
-        { icon: '👨‍🏫', title: 'Déficit Alarmante de Docentes Bilingües', desc: 'La gran mayoría de profesores asignados a comunidades ribereñas son hispanohablantes foráneos que no conocen ni una sola palabra en Kokama.' },
-        { icon: '📚', title: 'Inexistencia de Materiales Didácticos', desc: 'Faltan libros escolares, cartillas ilustradas y plataformas digitales diseñadas con la fonética y el alfabeto oficial aprobado de la lengua.' },
-        { icon: '🎯', title: 'Castellanización Curricular Homogénea', desc: 'Las evaluaciones estandarizadas del Estado exigen rendimiento en castellano, orillando a directores y docentes a dejar de lado la enseñanza originaria.' },
-        { icon: '📻', title: 'Resistencia Autogestionada', desc: 'Ante la ausencia estatal, iniciativas comunitarias como Radio Ucamara en Nauta y la plataforma Ikua luchan por crear recursos pedagógicos propios.' }
-      ],
-      badgeStatus: 'Brecha Educativa Crítica en Loreto'
-    },
-    {
       id: 'razones-desaparicion',
       badge: '🥀 Causas de la Desaparición',
       title: '¿Por Qué Está Desapareciendo en la Selva Amazónica?',
       subtitle: 'Las 4 heridas históricas y sociales que quebraron la transmisión oral familiar',
-      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+      image: '/images/info/razones-desaparicion.jpg',
       tagline: 'Factores que silenciaron la voz del pueblo entre 1950 y la actualidad',
       highlights: [
         { 
@@ -100,7 +89,7 @@ export default function LanguageInfo() {
       badge: '✨ Rescate y Soluciones',
       title: 'El Plan de Acción: Cómo Revertir la Desaparición',
       subtitle: 'Tecnología, escuelas interculturales y empoderamiento de la juventud',
-      image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=80',
+      image: '/images/info/soluciones-accion.jpg',
       tagline: 'Aún estamos a tiempo: la lengua renace cuando los jóvenes deciden hablarla',
       highlights: [
         { icon: '💻', title: 'Plataformas Educativas Digitales como Ikua', desc: 'Aprovechar la tecnología interactiva, juegos y audios fonéticos para que cualquier persona en el Perú y el mundo pueda aprender y valorar el Kokama.' },
@@ -162,10 +151,13 @@ export default function LanguageInfo() {
     <section id="lengua" className="section-container language-info-section">
       <div className="section-header">
         <span className="section-eyebrow">Realidad Lingüística en Alerta</span>
-        <h2 className="section-title">Estadísticas Reales y Urgencia de Salvaguarda</h2>
+        <h2 className="section-title">
+          {isMobile ? 'Realidad de la Lengua Kokama' : 'Estadísticas Reales y Urgencia de Salvaguarda'}
+        </h2>
         <p className="section-subtitle">
-          Cifras oficiales sobre la crisis de extinción del Kokama-Kukamiria en Loreto, la falta de 
-          educación bilingüe intercultural y las razones históricas por las que está desapareciendo en la selva peruana.
+          {isMobile
+            ? 'Cifras oficiales de Loreto, brecha educativa y causas de su pérdida en la selva peruana.'
+            : 'Cifras oficiales sobre la crisis de extinción del Kokama-Kukamiria en Loreto, la falta de educación bilingüe intercultural y las razones históricas por las que está desapareciendo en la selva peruana.'}
         </p>
       </div>
 
@@ -231,8 +223,8 @@ export default function LanguageInfo() {
               <span>{current.badge}</span>
             </div>
 
-            {/* Si tiene números estadísticos destacados en la imagen */}
-            {current.statNumbers && (
+            {/* Si tiene números estadísticos destacados en la imagen (oculto en móvil para no tapar la foto) */}
+            {current.statNumbers && !isMobile && (
               <div className="reality-stat-overlay-box">
                 <span className="stat-overlay-title">📊 Diagnóstico Lingüístico (Loreto):</span>
                 <div className="stat-overlay-grid">
@@ -268,7 +260,9 @@ export default function LanguageInfo() {
                     <span className="metric-icon">{stat.icon}</span>
                     <div className="metric-info">
                       <strong className="metric-val">{stat.val}</strong>
-                      <p className="metric-lbl">{stat.lbl}</p>
+                      <p className="metric-lbl">
+                        <MobileExpandableText text={stat.lbl} maxChars={55} />
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -282,7 +276,9 @@ export default function LanguageInfo() {
                   <div className="highlight-mini-icon">{h.icon}</div>
                   <div className="highlight-mini-text">
                     <strong>{h.title}</strong>
-                    <p>{h.desc}</p>
+                    <p>
+                      <MobileExpandableText text={h.desc} maxChars={85} />
+                    </p>
                   </div>
                 </div>
               ))}
@@ -292,7 +288,9 @@ export default function LanguageInfo() {
             {current.quote && (
               <div className="carousel-quote-box alert-quote">
                 <span className="quote-mark">“</span>
-                <p className="quote-body">{current.quote.text}</p>
+                <p className="quote-body">
+                  <MobileExpandableText text={current.quote.text} maxChars={95} />
+                </p>
                 <span className="quote-sig">— {current.quote.author}</span>
               </div>
             )}

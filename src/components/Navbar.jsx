@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
 import { sounds } from '../utils/soundEngine';
+import { useViewport } from '../hooks/useViewport';
 
 export default function Navbar({ activeSection, onNavigate }) {
+  const viewport = useViewport();
+  const isMobile = viewport === 'mobile';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [ambientActive, setAmbientActive] = useState(false);
@@ -57,7 +60,9 @@ export default function Navbar({ activeSection, onNavigate }) {
           </div>
           <div className="brand-text">
             <span className="brand-title">Ikua</span>
-            <span className="brand-subtitle">Kukama Ikuan · Sabiduría Amazónica</span>
+            {!isMobile && (
+              <span className="brand-subtitle">Kukama Ikuan · Sabiduría Amazónica</span>
+            )}
           </div>
         </a>
 
@@ -73,7 +78,7 @@ export default function Navbar({ activeSection, onNavigate }) {
             onClick={() => handleNavClick('aprender')}
             title="Ir a los módulos de aprendizaje Kokama"
           >
-            <span>🌿 Comenzar a aprender</span>
+            <span>{isMobile ? '🌿 Aprender' : '🌿 Comenzar a aprender'}</span>
           </button>
 
           {/* Hamburger button (móvil) */}

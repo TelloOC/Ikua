@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { sounds } from '../utils/soundEngine';
+import { useViewport } from '../hooks/useViewport';
 
 export default function Footer({ onNavigate }) {
+  const viewport = useViewport();
+  const isMobile = viewport === 'mobile';
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSent, setIsSent] = useState(false);
 
@@ -39,8 +42,9 @@ export default function Footer({ onNavigate }) {
               <h3 className="footer-brand-title">Ikua</h3>
             </div>
             <p className="footer-mission-text">
-              Plataforma interactiva para la salvaguarda, enseñanza y celebración 
-              de la lengua y memoria del pueblo <strong>Kukama-Kukamiria</strong> en la Amazonía peruana.
+              {isMobile
+                ? <>Plataforma para la enseñanza y preservación de la lengua <strong>Kukama-Kukamiria</strong>.</>
+                : <>Plataforma interactiva para la salvaguarda, enseñanza y celebración de la lengua y memoria del pueblo <strong>Kukama-Kukamiria</strong> en la Amazonía peruana.</>}
             </p>
             <div className="footer-location-chip">
               <span>📍 Nauta · Requena · Loreto, Perú</span>

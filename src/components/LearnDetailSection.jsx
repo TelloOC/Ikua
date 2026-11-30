@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { sounds } from '../utils/soundEngine';
 import { numbersList, alphabetList, animalsList, natureList } from '../data/kokamaData';
+import MobileExpandableText from './MobileExpandableText';
 
 export default function LearnDetailSection({ selectedCategoryId, onClose, onChangeCategory }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -346,12 +347,15 @@ export default function LearnDetailSection({ selectedCategoryId, onClose, onChan
                 <p className="term-spanish-text">{item.sub}</p>
 
                 {item.extra && (
-                  <p className="term-extra-text">{item.extra}</p>
+                  <p className="term-extra-text">
+                    <MobileExpandableText text={item.extra} maxChars={75} />
+                  </p>
                 )}
 
                 {item.lore && (
                   <div className="term-lore-snippet">
-                    <strong>Sabiduría:</strong> {item.lore}
+                    <strong>Sabiduría:</strong>{' '}
+                    <MobileExpandableText text={item.lore} maxChars={70} />
                   </div>
                 )}
               </div>

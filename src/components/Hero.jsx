@@ -1,8 +1,12 @@
 import { sounds } from '../utils/soundEngine';
 import { languageStats } from '../data/kokamaData';
+import { useViewport } from '../hooks/useViewport';
 import heroImg from '../assets/hero_amazon_river.jpg';
 
 export default function Hero({ onStartLearn, onExploreStories }) {
+  const viewport = useViewport();
+  const isMobile = viewport === 'mobile';
+
   const handleListenWelcome = () => {
     sounds.speak("Tsaniuri! Era kuemataka", "[tsa-nyu-ri e-ra kwe-ma-ta-ka]");
   };
@@ -26,21 +30,43 @@ export default function Hero({ onStartLearn, onExploreStories }) {
           {/* Cultural Badge */}
           <div className="hero-badge">
             <span className="badge-dot"></span>
-            <span>Selva Peruana · Loreto & Pacaya Samiria</span>
-            <span className="badge-divider">•</span>
-            <span className="badge-highlight">Pueblo Kukama-Kukamiria</span>
+            {isMobile ? (
+              <span className="badge-highlight">Loreto · Pueblo Kukama-Kukamiria</span>
+            ) : (
+              <>
+                <span>Selva Peruana · Loreto & Pacaya Samiria</span>
+                <span className="badge-divider">•</span>
+                <span className="badge-highlight">Pueblo Kukama-Kukamiria</span>
+              </>
+            )}
           </div>
 
           {/* Main Title */}
           <h1 className="hero-title">
-            Descubre la Sabiduría Ancestral con{' '}
-            <span className="highlight-text">Ikua</span>
+            {isMobile ? (
+              <>
+                Sabiduría Ancestral con <span className="highlight-text">Ikua</span>
+              </>
+            ) : (
+              <>
+                Descubre la Sabiduría Ancestral con{' '}
+                <span className="highlight-text">Ikua</span>
+              </>
+            )}
           </h1>
 
           {/* Welcome subtitle */}
           <p className="hero-description">
-            Plataforma educativa interactiva sobre la lengua, mitos y cosmovisión del
-            pueblo <strong>Kokama</strong>, guardianes milenarios de los ríos Marañón, Huallaga y Ucayali.
+            {isMobile ? (
+              <>
+                Aprende la lengua, mitos y cultura del pueblo <strong>Kokama</strong> de los ríos Marañón y Ucayali.
+              </>
+            ) : (
+              <>
+                Plataforma educativa interactiva sobre la lengua, mitos y cosmovisión del
+                pueblo <strong>Kokama</strong>, guardianes milenarios de los ríos Marañón, Huallaga y Ucayali.
+              </>
+            )}
           </p>
 
           {/* Interactive Welcome Audio Button */}
@@ -52,7 +78,11 @@ export default function Hero({ onStartLearn, onExploreStories }) {
             >
               <span className="audio-icon">🔊</span>
               <span className="greeting-text">
-                <em>"Tsaniuri! Era kuemataka"</em> (¡Bienvenido! Buen día)
+                {isMobile ? (
+                  <><em>"Tsaniuri! Era kuemataka"</em></>
+                ) : (
+                  <><em>"Tsaniuri! Era kuemataka"</em> (¡Bienvenido! Buen día)</>
+                )}
               </span>
               <span className="greeting-tag">Escuchar</span>
             </button>
@@ -115,6 +145,28 @@ export default function Hero({ onStartLearn, onExploreStories }) {
               <span className="float-audio-pill">🔊</span>
             </div>
           </div>
+
+          {/* Mobile quick-audio chips (replaces hidden floating cards on small screens) */}
+          {isMobile && (
+            <div className="mobile-hero-audio-row">
+              <button
+                className="mobile-hero-audio-chip"
+                onClick={() => sounds.speak("Ɨara", "[ɨ-a-ra]")}
+              >
+                <span>🛶</span>
+                <span><strong>Ɨara</strong> · Canoa</span>
+                <span className="chip-speaker">🔊</span>
+              </button>
+              <button
+                className="mobile-hero-audio-chip"
+                onClick={() => sounds.speak("Aɨmanta", "[a-ɨ-man-ta]")}
+              >
+                <span>🐆</span>
+                <span><strong>Aɨmanta</strong> · Otorongo</span>
+                <span className="chip-speaker">🔊</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
