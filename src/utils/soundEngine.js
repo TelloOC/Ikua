@@ -101,33 +101,10 @@ class SoundEngine {
     }
   }
 
-  // Pronunciación de voz usando Web Speech API
-  speak(text, phoneticGuide = null) {
-    if (!('speechSynthesis' in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      // Si hay guía fonética simplificada en español, pronunciar fonéticamente para sonido fidedigno
-      const toSay = phoneticGuide
-        ? phoneticGuide.replace(/\[|\]/g, '').replace(/yú/g, 'yu').replace(/güé/g, 'güe')
-        : text;
-
-      const utterance = new SpeechSynthesisUtterance(toSay);
-      utterance.lang = 'es-PE'; // Voz peruana/hispana para máxima claridad fonética
-      utterance.rate = 0.85; // Un poco más pausado para fines educativos
-      utterance.pitch = 1.0;
-
-      // Buscar si hay voz en español
-      const voices = window.speechSynthesis.getVoices();
-      const esVoice = voices.find(v => v.lang.startsWith('es-') || v.lang === 'es');
-      if (esVoice) {
-        utterance.voice = esVoice;
-      }
-
-      window.speechSynthesis.speak(utterance);
-      this.playWoodClick();
-    } catch {
-      // Fallback
-    }
+  // Pronunciación real en Kokama mediante HTML5 Audio (sin voces automáticas en español)
+  speak(text) {
+    // Intencionalmente sin speechSynthesis: solo se reproducen grabaciones reales vía KokamaAudioPlayer.
+    void text;
   }
 
   // Generador de ambiente sonoro de la selva (río y brisa) con Web Audio API

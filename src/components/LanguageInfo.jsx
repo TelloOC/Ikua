@@ -25,11 +25,7 @@ export default function LanguageInfo() {
         { val: '1,185', lbl: 'Personas que aprendieron Kukama-Kukamiria como lengua materna en la infancia (Censo 2017 — INEI)', icon: '🗣️' },
         { val: 'Seriamente en peligro', lbl: 'Clasificación oficial del Ministerio de Educación del Perú · Hablada predominantemente por adultos mayores', badge: 'MINEDU · BDPI', icon: '🚨' }
       ],
-      highlights: [
-        { icon: '📉', title: 'Brecha Generacional Crítica', desc: 'El castellano es el idioma cotidiano del hogar Kukama. Los niños y jóvenes crecen sin aprender la lengua ancestral, rompiendo la transmisión oral intergeneracional.' },
-        { icon: '⏳', title: 'Hablantes Fluidos: Solo Adultos Mayores', desc: 'La gran mayoría de personas con dominio fluido son ancianos. Cada fallecimiento representa la pérdida irreemplazable de cantos, saberes y vocabulario sin registro escrito.' },
-        { icon: '📍', title: 'Dispersión en Cuencas Remotas de Loreto', desc: 'Los hablantes sobrevivientes están dispersos en comunidades ribereñas de los ríos Marañón, Ucayali, Huallaga, Tigre y Urituyacu, dificultando los esfuerzos de revitalización.' }
-      ],
+      highlights: [],
       actionAudio: {
         label: 'Escuchar en Kukama: "Kukama aitsemekatun ini kumitsa"',
         text: 'Kukama aitsemekatun ini kumitsa',
@@ -270,19 +266,21 @@ export default function LanguageInfo() {
             )}
 
             {/* Módulos de Puntos Clave y Razones (Estructurados sin textos sueltos) */}
-            <div className="carousel-highlights-deck">
-              {current.highlights.map((h, i) => (
-                <div key={i} className="highlight-mini-card reality-mini-card">
-                  <div className="highlight-mini-icon">{h.icon}</div>
-                  <div className="highlight-mini-text">
-                    <strong>{h.title}</strong>
-                    <p>
-                      <MobileExpandableText text={h.desc} maxChars={85} />
-                    </p>
+            {current.highlights && current.highlights.length > 0 && (
+              <div className="carousel-highlights-deck">
+                {current.highlights.map((h, i) => (
+                  <div key={i} className="highlight-mini-card reality-mini-card">
+                    <div className="highlight-mini-icon">{h.icon}</div>
+                    <div className="highlight-mini-text">
+                      <strong>{h.title}</strong>
+                      <p>
+                        <MobileExpandableText text={h.desc} maxChars={85} />
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
             {/* Cita testimonial si existe */}
             {current.quote && (

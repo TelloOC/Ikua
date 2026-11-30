@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { sounds } from '../utils/soundEngine';
 import { numbersList, alphabetList, animalsList, natureList } from '../data/kokamaData';
 import MobileExpandableText from './MobileExpandableText';
+import KokamaAudioButton from './KokamaAudioButton';
 
 export default function LearnDetailSection({ selectedCategoryId, onClose, onChangeCategory }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -203,15 +204,12 @@ export default function LearnDetailSection({ selectedCategoryId, onClose, onChan
               <span className="flashcard-phonetic">{currentItem.phonetic}</span>
               <p className="flashcard-flip-hint">👆 Haz clic para ver significado en español</p>
               
-              <button 
-                className="btn-flashcard-audio"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePronounce(currentItem.main, currentItem.phonetic);
-                }}
-              >
-                🔊 Escuchar Pronunciación
-              </button>
+              <KokamaAudioButton
+                kokamaText={currentItem.main}
+                variant="pill"
+                labelIdle="Escuchar Pronunciación"
+                className="flashcard-audio-slot"
+              />
             </div>
 
             {/* Back Side */}
@@ -333,13 +331,10 @@ export default function LearnDetailSection({ selectedCategoryId, onClose, onChan
               <div className="term-card-body">
                 <div className="term-top-row">
                   <span className="term-badge">{item.badge || item.note || 'Kokama'}</span>
-                  <button 
-                    className="btn-audio-play-round"
-                    onClick={() => handlePronounce(item.main, item.phonetic)}
-                    title={`Pronunciar ${item.main}`}
-                  >
-                    🔊
-                  </button>
+                  <KokamaAudioButton
+                    kokamaText={item.main}
+                    variant="round"
+                  />
                 </div>
 
                 <h5 className="term-main-kokama">{item.main}</h5>

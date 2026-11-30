@@ -2117,6 +2117,97 @@
       transform: scale(1.1);
     }
 
+    .kokama-audio-round-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-audio-play-round {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-audio-play-round.playing {
+      background: var(--c-gold-500, #e9c46a);
+      color: #05140e;
+      box-shadow: 0 0 12px rgba(233, 196, 106, 0.45);
+    }
+
+    .btn-audio-play-round.paused {
+      background: rgba(233, 196, 106, 0.25);
+      color: var(--c-gold-400, #e9c46a);
+      border: 1px solid rgba(233, 196, 106, 0.5);
+    }
+
+    .btn-audio-play-round.no-audio {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .audio-unavailable-tooltip {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 30;
+      white-space: nowrap;
+      background: #0b2419;
+      color: var(--c-beige-50);
+      border: 1px solid rgba(233, 196, 106, 0.4);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .kokama-audio-control {
+      display: inline-flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .kokama-audio-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--c-jungle-emerald);
+      color: #05140e;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+      max-width: 100%;
+    }
+
+    .kokama-audio-pill-btn:hover {
+      background: #34d399;
+      transform: scale(1.03);
+    }
+
+    .kokama-audio-pill-btn.playing {
+      background: var(--c-gold-500, #e9c46a);
+      color: #05140e;
+    }
+
+    .kokama-audio-pill-btn.paused {
+      background: rgba(233, 196, 106, 0.22);
+      color: var(--c-gold-400, #e9c46a);
+      border: 1px solid var(--c-gold-400, #e9c46a);
+    }
+
+    .kokama-audio-pill-btn.unavailable {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      padding: 8px 14px;
+    }
+
     .term-main-kokama {
       font-family: var(--font-heading);
       font-size: 1.35rem;

@@ -394,32 +394,6 @@ Frase del diccionario:
 El monte ('ɨwɨrati') es hogar del otorongo ('aɨmanta'), la sachavaca ('tapira') y muchas aves que anuncian la lluvia ('amana') y el viento ('ɨwɨtu').
 Escuchar sus sonidos es recordar los relatos ('ɨmɨntsara') transmitidos por las abuelas y los abuelos en cada comunidad ('ritama').`,
     moral: "El respeto por la selva ('ɨwɨrati') y por cada ser vivo que la habita."
-  },
-  {
-    id: "sabiduria-comunidad",
-    title: "La Minga y la Palabra de los Sabios",
-    kokamaTitle: "Wayuri · Ikuan · Ritama",
-    badge: "Vida Comunitaria",
-    river: "Loreto, Perú",
-    image: "/images/stories/sabiduria-comunidad.jpg",
-    summary: "El trabajo colectivo ('wayuri') en la chacra ('ku') y la transmisión de la lengua por los sabios ('ikuan') en la comunidad ('ritama').",
-    kokamaExcerpt: "Wayuri · Ikuan · Ritama · Ku · Kaitsuma · Yutsurpaki",
-    spanishExcerpt: "Vocablos del relato: wayuri (minga), ikuan (sabio), ritama (comunidad), ku (chacra), kaitsuma (masato), yutsurpaki (gracias).",
-    fullStoryKokama: `Vocabulario auténtico del relato (Diccionario Kukama-Kukamiria):
-
-• Wayuri: minga, trabajo colectivo comunitario.
-• Ikuan: sabio · Tsumi: curandero, chamán.
-• Ritama: comunidad, pueblo · Awa: persona.
-• Ku: chacra · Yawiri: yuca · Awati: maíz.
-• Kaitsuma: masato · Yutsurpaki: gracias.
-
-Saludo tradicional:
-"Era kuemataka! Maniawatipa na yuti?" — "Ni mania."
-(¡Buen día! ¿Cómo estás? — Ahí bien.)`,
-    fullStorySpanish: `En cada comunidad ('ritama'), las familias se reúnen en 'wayuri' (minga) para limpiar la chacra ('ku'), sembrar yuca ('yawiri') y maíz ('awati'), y compartir el masato ('kaitsuma') al terminar la jornada.
-En estos encuentros, los sabios ('ikuan') conversan en Kukama-Kukamiria para que los jóvenes escuchen los saludos ('Era kuemataka', 'Tsaniuri') y mantengan viva la lengua materna.
-Al despedirse con gratitud, dicen 'Yutsurpaki' (gracias).`,
-    moral: "La fuerza de la comunidad ('ritama') y la transmisión viva de la lengua entre generaciones."
   }
 ];
 
