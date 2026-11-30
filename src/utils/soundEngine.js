@@ -107,6 +107,85 @@ class SoundEngine {
     void text;
   }
 
+  // Limpia texto en español omitiendo palabras entre paréntesis (...) para narración fluida en Cuentos
+  cleanStoryTextForSpeech(text = '') {
+    return text
+      .replace(/\([^)]*\)/g, '')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  // Selecciona una voz masculina fluida en español para narrar relatos de la biblioteca
+  pickMaleSpanishVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const spanishVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('es'));
+    if (spanishVoices.length === 0) return null;
+
+    const maleKeywords = [
+      'pablo', 'jorge', 'raul', 'raúl', 'alonso', 'diego', 'juan', 'carlos',
+      'andres', 'andrés', 'miguel', 'alvaro', 'álvaro', 'rodrigo', 'tomas',
+      'tomás', 'enrique', 'male', 'hombre', 'man', 'alex'
+    ];
+
+    const naturalMale = spanishVoices.find((v) => {
+      const name = v.name.toLowerCase();
+      return name.includes('natural') && maleKeywords.some((k) => name.includes(k));
+    });
+    if (naturalMale) return naturalMale;
+
+    const anyMale = spanishVoices.find((v) => {
+      const name = v.name.toLowerCase();
+      return maleKeywords.some((k) => name.includes(k));
+    });
+    if (anyMale) return anyMale;
+
+    return spanishVoices.find((v) => v.lang.toLowerCase() === 'es-pe') || spanishVoices[0];
+  }
+
+  // Narración fluida en español con voz masculina IA para la Biblioteca de Cuentos Kokama
+  narrateSpanishStory(title, spanishBody, onEnd) {
+    if (!('speechSynthesis' in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
+
+    try {
+      window.speechSynthesis.cancel();
+      const cleanTitle = this.cleanStoryTextForSpeech(title);
+      const cleanBody = this.cleanStoryTextForSpeech(spanishBody);
+      const fullText = `${cleanTitle}. ${cleanBody}`;
+
+      const utterance = new SpeechSynthesisUtterance(fullText);
+      utterance.lang = 'es-PE';
+      utterance.rate = 0.96; // Fluidez natural
+      utterance.pitch = 0.88; // Tono masculino
+
+      const voice = this.pickMaleSpanishVoice();
+      if (voice) {
+        utterance.voice = voice;
+      }
+
+      utterance.onend = () => {
+        if (onEnd) onEnd();
+      };
+      utterance.onerror = () => {
+        if (onEnd) onEnd();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      if (onEnd) onEnd();
+    }
+  }
+
+  stopStoryNarration() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
   // Generador de ambiente sonoro de la selva (río y brisa) con Web Audio API
   toggleAmbient(callback) {
     this.initCtx();

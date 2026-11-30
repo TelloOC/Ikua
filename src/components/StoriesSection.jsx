@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { storiesData } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
-import MobileExpandableText from './MobileExpandableText';
+import MobileExpandableText, { MobilePopupModal } from './MobileExpandableText';
 
 // Color spines for the bookshelf — one per story
 const BOOK_COLORS = [
@@ -92,7 +92,11 @@ function MobileBookCard({ story, index, isActive, onClick }) {
         <h3 className="mobile-book-title">{story.title}</h3>
         <span className="mobile-book-kokama">{story.kokamaTitle}</span>
         <p className="mobile-book-summary">
-          <MobileExpandableText text={story.summary} maxChars={70} />
+          <MobileExpandableText
+            text={story.summary}
+            maxChars={70}
+            popupTitle={story.title}
+          />
         </p>
       </div>
       <span className="mobile-book-arrow" aria-hidden="true">
@@ -119,6 +123,7 @@ export default function StoriesSection() {
 
   const handleSelectBook = (idx) => {
     if (idx === activeStoryIndex) return;
+    sounds.stopStoryNarration();
     sounds.playWoodClick();
     setPageFlipping(true);
     setTimeout(() => {
@@ -132,6 +137,7 @@ export default function StoriesSection() {
   };
 
   const handleCloseBook = () => {
+    sounds.stopStoryNarration();
     sounds.playWoodClick();
     setPageFlipping(true);
     setTimeout(() => {
@@ -142,12 +148,18 @@ export default function StoriesSection() {
   };
 
   const handleNarration = () => {
+    if (!currentStory) return;
+    if (isPlayingAudio) {
+      sounds.stopStoryNarration();
+      setIsPlayingAudio(false);
+      return;
+    }
     setIsPlayingAudio(true);
-    sounds.speak(
-      currentStory.title + '. ' + currentStory.spanishExcerpt,
-      null
+    sounds.narrateSpanishStory(
+      currentStory.title,
+      currentStory.fullStorySpanish,
+      () => setIsPlayingAudio(false)
     );
-    setTimeout(() => setIsPlayingAudio(false), 8000);
   };
 
   return (
@@ -275,8 +287,8 @@ export default function StoriesSection() {
                 className={`book-audio-btn mobile-audio-btn ${isPlayingAudio ? 'playing' : ''}`}
                 onClick={handleNarration}
               >
-                <span className="audio-wave">{isPlayingAudio ? '▶▶' : '▶'}</span>
-                {isPlayingAudio ? ' Narrando relato...' : ' Escuchar resumen'}
+                <span className="audio-wave">{isPlayingAudio ? '⏹' : '▶'}</span>
+                {isPlayingAudio ? ' Detener narración' : ' Escuchar relato'}
               </button>
             </div>
 
@@ -291,7 +303,7 @@ export default function StoriesSection() {
                   {currentStory.fullStoryKokama
                     .split('\n')
                     .filter((l) => l.trim() !== '')
-                    .slice(0, expandedMobileText ? undefined : 3)
+                    .slice(0, 3)
                     .map((p, i) => (
                       <p key={i} className={p.startsWith('•') ? 'book-vocab-line' : 'book-para-kokama'}>{p}</p>
                     ))}
@@ -310,7 +322,7 @@ export default function StoriesSection() {
                   {currentStory.fullStorySpanish
                     .split('\n')
                     .filter((l) => l.trim() !== '')
-                    .slice(0, expandedMobileText ? undefined : 1)
+                    .slice(0, 1)
                     .map((p, i) => (
                       <p key={i} className="book-para-spanish">{p}</p>
                     ))}
@@ -321,10 +333,42 @@ export default function StoriesSection() {
             <button
               type="button"
               className="mobile-ver-mas-story-btn"
-              onClick={() => setExpandedMobileText((prev) => !prev)}
+              onClick={() => setExpandedMobileText(true)}
             >
-              {expandedMobileText ? 'Ver menos ▴' : 'Ver relato completo ▾'}
+              Ver relato completo
             </button>
+
+            <MobilePopupModal
+              isOpen={expandedMobileText}
+              onClose={() => setExpandedMobileText(false)}
+              title={currentStory.title}
+            >
+              {(readingMode === 'bilingual' || readingMode === 'kokama') && (
+                <div className="mobile-popup-story-block">
+                  <h5>🌿 Lengua Kokama ({currentStory.kokamaTitle})</h5>
+                  {currentStory.fullStoryKokama
+                    .split('\n')
+                    .filter((l) => l.trim() !== '')
+                    .map((p, i) => (
+                      <p key={i} className={p.startsWith('•') ? 'mobile-popup-vocab' : 'mobile-popup-paragraph'}>
+                        {p}
+                      </p>
+                    ))}
+                </div>
+              )}
+
+              {(readingMode === 'bilingual' || readingMode === 'spanish') && (
+                <div className="mobile-popup-story-block">
+                  <h5>📖 Traducción al Español</h5>
+                  {currentStory.fullStorySpanish
+                    .split('\n')
+                    .filter((l) => l.trim() !== '')
+                    .map((p, i) => (
+                      <p key={i} className="mobile-popup-paragraph">{p}</p>
+                    ))}
+                </div>
+              )}
+            </MobilePopupModal>
 
             {/* Moral footer */}
             <div className="book-moral">
@@ -419,8 +463,8 @@ export default function StoriesSection() {
               className={`book-audio-btn ${isPlayingAudio ? 'playing' : ''}`}
               onClick={handleNarration}
             >
-              <span className="audio-wave">{isPlayingAudio ? '▶▶' : '▶'}</span>
-              {isPlayingAudio ? ' Narrando relato...' : ' Escuchar resumen en audio'}
+              <span className="audio-wave">{isPlayingAudio ? '⏹' : '▶'}</span>
+              {isPlayingAudio ? ' Detener narración' : ' Escuchar relato en español'}
             </button>
 
             <div className="book-column-label">

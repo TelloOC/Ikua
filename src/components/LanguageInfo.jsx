@@ -257,7 +257,11 @@ export default function LanguageInfo() {
                     <div className="metric-info">
                       <strong className="metric-val">{stat.val}</strong>
                       <p className="metric-lbl">
-                        <MobileExpandableText text={stat.lbl} maxChars={55} />
+                        <MobileExpandableText
+                          text={stat.lbl}
+                          maxChars={55}
+                          popupTitle={stat.val}
+                        />
                       </p>
                     </div>
                   </div>

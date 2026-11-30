@@ -66,7 +66,11 @@ export default function LearnSection() {
                   <h3 className="mobile-learn-title">{cat.title}</h3>
                   <span className="mobile-learn-sub">{cat.subtitle}</span>
                   <p className="mobile-learn-desc">
-                    <MobileExpandableText text={cat.description} maxChars={68} />
+                    <MobileExpandableText
+                      text={cat.description}
+                      maxChars={68}
+                      popupTitle={cat.title}
+                    />
                   </p>
                 </div>
                 <span className="mobile-learn-arrow">{isSelected ? '▲' : '➔'}</span>

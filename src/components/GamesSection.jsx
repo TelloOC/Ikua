@@ -7,6 +7,7 @@ import {
 } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
+import WordSearchGame from './WordSearchGame';
 
 // Generador de cartas para el juego de memoria
 function generateMemoryCards() {
@@ -371,13 +372,13 @@ export default function GamesSection() {
         </button>
 
         <button
-          className={`game-nav-btn ${activeTab === 'sonidos' ? 'active' : ''}`}
+          className={`game-nav-btn ${activeTab === 'pupiletras' ? 'active' : ''}`}
           onClick={() => {
             sounds.playWoodClick();
-            setActiveTab('sonidos');
+            setActiveTab('pupiletras');
           }}
         >
-          <span>🔊</span> Oído Selva
+          <span>🔤</span> Pupiletras
         </button>
       </div>
 
@@ -752,91 +753,9 @@ export default function GamesSection() {
       )}
 
       {/* =========================================================================
-          5. JUEGO NUEVO: EL OÍDO DE LA SELVA (Detective Acústico)
+          5. JUEGO NUEVO: MINI PUPILETRAS KOKAMA
           ========================================================================= */}
-      {activeTab === 'sonidos' && (
-        <div className="game-screen-card animate-fade-in sound-detective-card">
-          {!soundFinished ? (
-            <div className="detective-arena">
-              <div className="detective-top-bar">
-                <span className="detective-step">Ronda {soundIndex + 1} de {soundMysteryData.length}</span>
-                <span className="detective-score-badge">Puntos: {soundScore} pts</span>
-              </div>
-
-              {/* Audio Mystery Central Transmitter */}
-              <div className="detective-audio-beacon">
-                <span className="beacon-waves"></span>
-                <button 
-                  className="btn-beacon-listen"
-                  onClick={handleReplayAudio}
-                  title="Haz clic para volver a escuchar el sonido"
-                >
-                  <span className="beacon-icon">🔊</span>
-                  <span className="beacon-text">Escuchar Sonido de la Selva</span>
-                  <span className="beacon-sub">Toca para repetir</span>
-                </button>
-                <h4 className="detective-question-text">{currentSound.question}</h4>
-              </div>
-
-              {/* Mystery Illustrated Cards Grid */}
-              <div className="detective-options-grid">
-                {currentSound.options.map((opt) => {
-                  const isChosen = soundChosenId === opt.id;
-                  let cardClass = 'detective-card';
-
-                  if (soundAnswered) {
-                    if (opt.isCorrect) cardClass += ' revealed-correct';
-                    else if (isChosen) cardClass += ' revealed-wrong';
-                  }
-
-                  return (
-                    <button
-                      key={opt.id}
-                      className={cardClass}
-                      onClick={() => handleSoundCardPick(opt)}
-                      disabled={soundAnswered}
-                    >
-                      <div className="detective-card-icon-wrap">
-                        <span className="detective-card-icon">{opt.icon}</span>
-                      </div>
-                      <strong className="detective-card-name">{opt.name}</strong>
-                      <span className="detective-card-action">
-                        {soundAnswered ? (opt.isCorrect ? '✓ ¡Era este!' : '') : '¿Es este?'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Reveal Explanation */}
-              {soundAnswered && (
-                <div className={`detective-reveal-box ${currentSound.options.find(o => o.id === soundChosenId)?.isCorrect ? 'correct' : 'wrong'}`}>
-                  <p className="reveal-lore-text">
-                    {currentSound.options.find(o => o.isCorrect)?.lore}
-                  </p>
-                  <button className="btn-detective-next" onClick={handleNextSound}>
-                    {soundIndex + 1 < soundMysteryData.length ? 'Siguiente Sonido ➔' : 'Ver Récord Acústico 🏆'}
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="detective-results-card text-center animate-fade-in">
-              <span className="results-badge-icon">🎧</span>
-              <h3>¡Oído de Guardián Amazónico!</h3>
-              <p className="results-score-highlight">Obtuviste <strong>{soundScore}</strong> puntos acústicos.</p>
-              <div className="results-rank-box">
-                <span className="rank-emoji">🌿</span>
-                <h4>Tu capacidad auditiva identifica el alma del Kokama</h4>
-                <p>Tu agudeza para reconocer las palabras del agua te conecta profundamente con la memoria de los abuelos.</p>
-              </div>
-              <button className="btn-primary-amazon" onClick={handleRestartSound}>
-                🔄 Jugar de Nuevo
-              </button>
-            </div>
-          )}
-        </div>
-      )}
+      {activeTab === 'pupiletras' && <WordSearchGame />}
     </section>
   );
 }

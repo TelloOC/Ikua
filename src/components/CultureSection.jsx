@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { cultureInfo } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
-import MobileExpandableText from './MobileExpandableText';
+import MobileExpandableText, { MobilePopupModal } from './MobileExpandableText';
 
 export default function CultureSection() {
   const viewport = useViewport();
@@ -74,13 +74,17 @@ export default function CultureSection() {
             </div>
 
             <p className="culture-body-paragraph">
-              <MobileExpandableText text={currentItem.content} maxChars={100} />
+              <MobileExpandableText
+                text={currentItem.content}
+                maxChars={100}
+                popupTitle={currentItem.title}
+              />
             </p>
 
             <div className="culture-highlights-box">
               <h5>Puntos Clave y Tradición:</h5>
               <ul>
-                {(isMobile && !showAllHighlights
+                {(isMobile
                   ? currentItem.highlights.slice(0, 1)
                   : currentItem.highlights
                 ).map((h, idx) => (
@@ -94,11 +98,25 @@ export default function CultureSection() {
                 <button
                   type="button"
                   className="mobile-ver-mas-btn"
-                  onClick={() => setShowAllHighlights((prev) => !prev)}
+                  onClick={() => setShowAllHighlights(true)}
                 >
-                  {showAllHighlights ? 'Ver menos ▴' : `Ver más (${currentItem.highlights.length - 1}) ▾`}
+                  Ver más ({currentItem.highlights.length - 1})
                 </button>
               )}
+              <MobilePopupModal
+                isOpen={showAllHighlights}
+                onClose={() => setShowAllHighlights(false)}
+                title={`Puntos Clave · ${currentItem.tag}`}
+              >
+                <ul className="mobile-popup-list">
+                  {currentItem.highlights.map((h, idx) => (
+                    <li key={idx}>
+                      <span>🍃</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </MobilePopupModal>
             </div>
           </div>
         </div>
@@ -114,6 +132,7 @@ export default function CultureSection() {
               <MobileExpandableText
                 text="Modeladas a mano con barro de quebradas y pintadas con cenizas y resinas naturales."
                 maxChars={58}
+                popupTitle="Tinajas y Vasijas"
               />
             </p>
           </div>
@@ -127,6 +146,7 @@ export default function CultureSection() {
               <MobileExpandableText
                 text="Técnicas milenarias para dominar los remolinos y corrientes bravas del Marañón."
                 maxChars={58}
+                popupTitle="Navegación en Canoa"
               />
             </p>
           </div>
@@ -140,6 +160,7 @@ export default function CultureSection() {
               <MobileExpandableText
                 text="Más de 300 especies de plantas amazónicas identificadas para curaciones corporales y espirituales."
                 maxChars={58}
+                popupTitle="Botánica y Medicina"
               />
             </p>
           </div>
@@ -153,6 +174,7 @@ export default function CultureSection() {
               <MobileExpandableText
                 text="Melodías ceremoniales que comunican a las personas con la madre de los bosques y ríos."
                 maxChars={58}
+                popupTitle="Cantos Ícaros"
               />
             </p>
           </div>

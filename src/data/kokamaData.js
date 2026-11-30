@@ -727,3 +727,48 @@ export const soundMysteryData = [
     ]
   }
 ];
+
+// 5. Minijuego: Mini Pupiletras Kokama (Animales, Números y Saludos)
+export const wordSearchData = [
+  {
+    id: 'animales',
+    title: 'Animales de la Selva',
+    badge: '🐆 Fauna Kokama',
+    size: 8,
+    words: [
+      { word: 'ARARA', meaning: 'Guacamayo', icon: '🦜' },
+      { word: 'IWATSU', meaning: 'Paiche', icon: '🐟' },
+      { word: 'TAPIRA', meaning: 'Sachavaca', icon: '🐗' },
+      { word: 'ARAWATA', meaning: 'Mono Choro', icon: '🐒' },
+      { word: 'PIYAKUI', meaning: 'Tucán', icon: '🦤' }
+    ]
+  },
+  {
+    id: 'numeros',
+    title: 'Números Kokama',
+    badge: '🔢 Conteo Ancestral',
+    size: 8,
+    words: [
+      { word: 'WEPE', meaning: 'Uno (1)', icon: '1️⃣' },
+      { word: 'MUKUIKA', meaning: 'Dos (2)', icon: '2️⃣' },
+      { word: 'IRUAKA', meaning: 'Cuatro (4)', icon: '4️⃣' },
+      { word: 'PICHKA', meaning: 'Cinco (5)', icon: '5️⃣' },
+      { word: 'TSUKTA', meaning: 'Seis (6)', icon: '6️⃣' },
+      { word: 'CHUNKA', meaning: 'Diez (10)', icon: '🔟' }
+    ]
+  },
+  {
+    id: 'saludos',
+    title: 'Saludos y Naturaleza',
+    badge: '🌿 Lengua Viva',
+    size: 8,
+    words: [
+      { word: 'TSANIURI', meaning: 'Bienvenido', icon: '👋' },
+      { word: 'PARANA', meaning: 'Río', icon: '🌊' },
+      { word: 'IKUAN', meaning: 'Sabio', icon: '🧓' },
+      { word: 'UKA', meaning: 'Casa', icon: '🛖' },
+      { word: 'UNI', meaning: 'Agua', icon: '💧' },
+      { word: 'KUARACHI', meaning: 'Sol', icon: '☀️' }
+    ]
+  }
+];

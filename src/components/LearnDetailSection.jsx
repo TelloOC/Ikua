@@ -343,14 +343,22 @@ export default function LearnDetailSection({ selectedCategoryId, onClose, onChan
 
                 {item.extra && (
                   <p className="term-extra-text">
-                    <MobileExpandableText text={item.extra} maxChars={75} />
+                    <MobileExpandableText
+                      text={item.extra}
+                      maxChars={75}
+                      popupTitle={`${item.main} · ${item.sub}`}
+                    />
                   </p>
                 )}
 
                 {item.lore && (
                   <div className="term-lore-snippet">
                     <strong>Sabiduría:</strong>{' '}
-                    <MobileExpandableText text={item.lore} maxChars={70} />
+                    <MobileExpandableText
+                      text={item.lore}
+                      maxChars={70}
+                      popupTitle={`Sabiduría · ${item.main}`}
+                    />
                   </div>
                 )}
               </div>
