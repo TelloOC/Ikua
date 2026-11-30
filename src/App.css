@@ -5186,13 +5186,199 @@
       }
 
       /* LearnDetailSection mobile */
+      .learn-detail-container {
+        padding: 18px 14px;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .detail-top-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .detail-badge-group {
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .detail-icon-bubble {
+        width: 44px;
+        height: 44px;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
       .detail-title {
+        font-size: 1.1rem;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+
+      .detail-instructions {
+        font-size: 0.84rem;
+        line-height: 1.5;
+      }
+
+      .detail-header-actions {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .category-mini-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .mini-switch-caption {
+        grid-column: 1 / -1;
+        margin-bottom: 2px;
+      }
+
+      .switch-chip {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      .btn-close-detail {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .flashcard-studio-grid {
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .flashcard-column,
+      .quick-challenge-column {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .flashcard-3d {
+        height: 340px;
+      }
+
+      .flashcard-face {
+        padding: 20px 16px;
+        overflow-y: auto;
+      }
+
+      .flashcard-image-wrap {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 8px;
+      }
+
+      .flashcard-word-kokama {
+        font-size: clamp(1.35rem, 6vw, 1.85rem);
+        line-height: 1.2;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+
+      .flashcard-phonetic {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+
+      .flashcard-flip-hint {
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+      }
+
+      .flashcard-word-spanish {
+        font-size: clamp(1.25rem, 5.5vw, 1.65rem);
+        line-height: 1.2;
+        word-break: break-word;
+      }
+
+      .flashcard-extra-box {
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        max-height: 135px;
+        overflow-y: auto;
+      }
+
+      .flashcard-extra-box p {
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .flashcard-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        margin-top: 14px;
+      }
+
+      .btn-flashcard-flip {
+        grid-column: 1 / -1;
+        order: -1;
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 0.88rem;
+        text-align: center;
+      }
+
+      .btn-flashcard-nav {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        text-align: center;
+      }
+
+      .challenge-box {
+        padding: 18px 14px;
+      }
+
+      .challenge-question {
+        font-size: 1rem;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+
+      .challenge-options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .btn-challenge-opt {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 0.92rem;
+        line-height: 1.35;
+        white-space: normal;
+        word-break: break-word;
+        gap: 10px;
+      }
+
+      .glossary-header-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .glossary-header-bar h4 {
         font-size: 1.15rem;
       }
 
-      .flashcard-3d-box,
-      .flashcard-inner {
-        min-height: 230px;
+      .glossary-search-wrap {
+        min-width: 0;
+        width: 100%;
       }
 
       .terms-cards-grid,
