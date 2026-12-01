@@ -70,11 +70,7 @@ export default function Hero({ onStartLearn, onExploreStories }) {
             <div className="greeting-audio-btn greeting-static">
               <span className="audio-icon">🌿</span>
               <span className="greeting-text">
-                {isMobile ? (
-                  <><em>"Tsaniuri! Era kuemataka"</em></>
-                ) : (
-                  <><em>"Tsaniuri! Era kuemataka"</em> (¡Bienvenido! Buen día)</>
-                )}
+                <em>"Tsaniuri! Era kuemataka"</em> (¡Bienvenido! Buen día)
               </span>
             </div>
           </div>

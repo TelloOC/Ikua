@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
+import quantumLogo from '../assets/quantum-core-logo.jpg';
 
 export default function Footer({ onNavigate }) {
   const viewport = useViewport();
@@ -25,8 +26,8 @@ export default function Footer({ onNavigate }) {
       {/* Decorative River Wave Border */}
       <div className="footer-wave-top">
         <svg viewBox="0 0 1440 100" fill="none" preserveAspectRatio="none">
-          <path 
-            d="M0,40 C320,100 420,10 740,50 C1060,90 1200,20 1440,60 L1440,0 L0,0 Z" 
+          <path
+            d="M0,40 C320,100 420,10 740,50 C1060,90 1200,20 1440,60 L1440,0 L0,0 Z"
             fill="currentColor"
             opacity="0.08"
           />
@@ -111,8 +112,8 @@ export default function Footer({ onNavigate }) {
             ) : (
               <form onSubmit={handleSubmit} className="footer-form">
                 <div className="form-group">
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="Tu nombre completo"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -121,8 +122,8 @@ export default function Footer({ onNavigate }) {
                   />
                 </div>
                 <div className="form-group">
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
                     placeholder="Correo electrónico"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -131,7 +132,7 @@ export default function Footer({ onNavigate }) {
                   />
                 </div>
                 <div className="form-group">
-                  <textarea 
+                  <textarea
                     placeholder="¿Cómo te gustaría colaborar o qué te gustaría aprender?"
                     rows="3"
                     value={formData.message}
@@ -162,11 +163,17 @@ export default function Footer({ onNavigate }) {
         {/* QUANTUM CORE Ownership and Creator Banner */}
         <div className="quantum-core-credits-banner">
           <div className="quantum-badge-chip">
-            <span className="quantum-core-icon">⚛️</span>
+            <span className="quantum-logo-medallion">
+              <img
+                src={quantumLogo}
+                alt="Logo de QUANTUM CORE"
+                className="quantum-core-logo-img"
+              />
+            </span>
             <span className="quantum-core-team">QUANTUM CORE</span>
           </div>
           <p className="quantum-core-statement">
-            Esta página web, su desarrollo, diseño conceptual, arquitectura interactiva y derechos 
+            Esta página web, su desarrollo, diseño conceptual, arquitectura interactiva y derechos
             de creación pertenecen al grupo <strong className="quantum-highlight">QUANTUM CORE</strong>.
           </p>
           <span className="quantum-signature">Propiedad intelectual y tecnológica · QUANTUM CORE 2026</span>

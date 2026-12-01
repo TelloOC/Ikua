@@ -5,7 +5,7 @@ class SoundEngine {
   constructor() {
     this.ctx = null;
     this.ambientRunning = false;
-    this.ambientNodes = null;
+    this.ambientAudio = null;
   }
 
   initCtx() {
@@ -186,59 +186,41 @@ class SoundEngine {
     }
   }
 
-  // Generador de ambiente sonoro de la selva (río y brisa) con Web Audio API
+  // Sonido natural real de selva (hojas, brisa suave y canto de pájaros) en bucle opcional
   toggleAmbient(callback) {
-    this.initCtx();
-    if (!this.ctx) return false;
-
     if (this.ambientRunning) {
-      if (this.ambientNodes) {
-        this.ambientNodes.gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.8);
-        setTimeout(() => {
-          if (this.ambientNodes) {
-            this.ambientNodes.source.stop();
-            this.ambientNodes = null;
-          }
-        }, 900);
+      if (this.ambientAudio) {
+        this.ambientAudio.pause();
+        this.ambientAudio.currentTime = 0;
       }
       this.ambientRunning = false;
       if (callback) callback(false);
       return false;
-    } else {
-      // Generar ruido blanco filtrado simulando corriente de agua serena del Marañón
-      const bufferSize = 2 * this.ctx.sampleRate;
-      const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      let lastOut = 0.0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        output[i] = (lastOut + 0.02 * white) / 1.02; // Ruido marrón (brownian noise)
-        lastOut = output[i];
-        output[i] *= 3.5;
+    }
+
+    try {
+      if (!this.ambientAudio) {
+        const audio = new Audio('/audio/selva-ambiente.ogg');
+        audio.loop = true;
+        audio.volume = 0.38;
+        this.ambientAudio = audio;
       }
 
-      const whiteNoise = this.ctx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
+      this.ambientAudio.play().then(() => {
+        this.ambientRunning = true;
+        if (callback) callback(true);
+      }).catch(() => {
+        this.ambientRunning = false;
+        if (callback) callback(false);
+      });
 
-      // Filtro pasa bajos para sonido de agua suave
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(450, this.ctx.currentTime);
-
-      const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.12, this.ctx.currentTime + 1.2);
-
-      whiteNoise.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.ctx.destination);
-
-      whiteNoise.start();
-      this.ambientNodes = { source: whiteNoise, gain, filter };
       this.ambientRunning = true;
       if (callback) callback(true);
       return true;
+    } catch {
+      this.ambientRunning = false;
+      if (callback) callback(false);
+      return false;
     }
   }
 }
