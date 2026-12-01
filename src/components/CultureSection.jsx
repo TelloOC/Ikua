@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { cultureInfo } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
+import { useCmsContent } from '../utils/cmsStore';
 import MobileExpandableText, { MobilePopupModal } from './MobileExpandableText';
 
 export default function CultureSection() {
+  const { culture: cultureInfo } = useCmsContent();
   const viewport = useViewport();
   const isMobile = viewport === 'mobile';
-  const [selectedCultureId, setSelectedCultureId] = useState(cultureInfo[0].id);
+  const [selectedCultureId, setSelectedCultureId] = useState(cultureInfo[0]?.id);
   const [showAllHighlights, setShowAllHighlights] = useState(false);
 
   const currentItem = cultureInfo.find(c => c.id === selectedCultureId) || cultureInfo[0];

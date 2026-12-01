@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
+import { saveContactMessage } from '../utils/cmsStore';
 import quantumLogo from '../assets/quantum-core-logo.jpg';
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ onNavigate, onOpenAdmin }) {
   const viewport = useViewport();
   const isMobile = viewport === 'mobile';
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -13,6 +14,7 @@ export default function Footer({ onNavigate }) {
     e.preventDefault();
     if (!formData.name || !formData.email) return;
 
+    saveContactMessage(formData);
     sounds.playSuccess();
     setIsSent(true);
     setTimeout(() => {
@@ -157,6 +159,16 @@ export default function Footer({ onNavigate }) {
             <span className="badge-fluvial">Loreto - Perú</span>
             <span className="badge-fluvial">Tupí-Guaraní</span>
             <span className="badge-fluvial">Pacaya Samiria</span>
+            {onOpenAdmin && (
+              <button
+                type="button"
+                className="btn-admin-cms-link"
+                onClick={onOpenAdmin}
+                title="Acceso administrador CMS"
+              >
+                🔐 Admin CMS
+              </button>
+            )}
           </div>
         </div>
 

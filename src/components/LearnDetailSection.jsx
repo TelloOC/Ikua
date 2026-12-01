@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { sounds } from '../utils/soundEngine';
-import { numbersList, alphabetList, animalsList, natureList } from '../data/kokamaData';
+import { useCmsContent } from '../utils/cmsStore';
 import MobileExpandableText from './MobileExpandableText';
 import KokamaAudioButton from './KokamaAudioButton';
 
 export default function LearnDetailSection({ selectedCategoryId, onClose, onChangeCategory }) {
+  const { numbers: numbersList, alphabet: alphabetList, animals: animalsList, nature: natureList } = useCmsContent();
   const [searchTerm, setSearchTerm] = useState('');
   const [currentFlashcardIndex, setCurrentFlashcardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);

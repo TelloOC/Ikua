@@ -7,10 +7,15 @@ import StoriesSection from './components/StoriesSection';
 import GamesSection from './components/GamesSection';
 import CultureSection from './components/CultureSection';
 import Footer from './components/Footer';
+import AdminCmsModal from './components/AdminCmsModal';
 import './App.css';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('inicio');
+  const [cmsOpen, setCmsOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.hash === '#admin' || window.location.search.includes('admin=1');
+  });
 
   // Controlar sección activa en base al scroll
   useEffect(() => {
@@ -72,7 +77,10 @@ export default function App() {
       </main>
 
       {/* Sección 7: Footer y Contacto */}
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onOpenAdmin={() => setCmsOpen(true)} />
+
+      {/* Panel CMS de Administración (Solo Admin) */}
+      <AdminCmsModal isOpen={cmsOpen} onClose={() => setCmsOpen(false)} />
     </div>
   );
 }

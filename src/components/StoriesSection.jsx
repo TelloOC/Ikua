@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { storiesData } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
+import { useCmsContent } from '../utils/cmsStore';
 import MobileExpandableText, { MobilePopupModal } from './MobileExpandableText';
 
 // Color spines for the bookshelf — one per story
@@ -107,6 +107,7 @@ function MobileBookCard({ story, index, isActive, onClick }) {
 }
 
 export default function StoriesSection() {
+  const { stories: storiesData } = useCmsContent();
   const viewport = useViewport();
   const isMobile = viewport === 'mobile';
   const isTablet = viewport === 'tablet';
