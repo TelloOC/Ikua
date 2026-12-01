@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
-import { 
-  gamesQuizData, 
-  riverMissionData, 
-  sentencePuzzleData, 
-  soundMysteryData 
+import {
+  gamesQuizData,
+  riverMissionData,
+  sentencePuzzleData,
+  soundMysteryData
 } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
 import WordSearchGame from './WordSearchGame';
+import RiverCanoeGame from './RiverCanoeGame';
 
 // Generador de cartas para el juego de memoria
 function generateMemoryCards() {
@@ -397,7 +398,7 @@ export default function GamesSection() {
               </div>
 
               <div className="quiz-progress-track">
-                <div 
+                <div
                   className="quiz-progress-fill"
                   style={{ width: `${((currentQuizIndex + 1) / gamesQuizData.length) * 100}%` }}
                 ></div>
@@ -545,106 +546,9 @@ export default function GamesSection() {
       )}
 
       {/* =========================================================================
-          3. JUEGO NUEVO: NAVEGANTE DEL MARAÑÓN (Atrapa el Vocablo)
+          3. JUEGO NUEVO: CANOA EN EL RÍO KOKAMA (Continuo con Troncos y Rocas)
           ========================================================================= */}
-      {activeTab === 'rio' && (
-        <div className="game-screen-card animate-fade-in river-game-card">
-          {!riverGameOver ? (
-            <div className="river-game-arena">
-              {/* Top River HUD */}
-              <div className="river-hud-bar">
-                <div className="river-lives">
-                  {[...Array(3)].map((_, i) => (
-                    <span key={i} className={`river-heart ${i < riverLives ? 'alive' : 'lost'}`}>
-                      {i < riverLives ? '🛶' : '💨'}
-                    </span>
-                  ))}
-                  <span className="hud-lives-label">Canoas restantes</span>
-                </div>
-
-                <div className="river-hud-center">
-                  <span className="river-progress-pill">
-                    Misión {riverIndex + 1} de {riverMissionData.length}
-                  </span>
-                  {riverStreak > 1 && (
-                    <span className="river-streak-badge animate-fade-in">
-                      🔥 Racha x{riverStreak}
-                    </span>
-                  )}
-                </div>
-
-                <div className="river-score-box">
-                  <span className="river-score-label">Puntaje</span>
-                  <span className="river-score-val">{riverScore} pts</span>
-                </div>
-              </div>
-
-              {/* River Animated Graphic Header */}
-              <div className="river-stream-banner">
-                <div className="river-water-waves"></div>
-                <div className="river-canoe-avatar">🛶</div>
-                <div className="river-mission-box">
-                  <span className="mission-tag">🎯 Misión Fluvial:</span>
-                  <h4 className="mission-title">{riverMissionData[riverIndex].mission}</h4>
-                  <p className="mission-hint"><em>Pista: {riverMissionData[riverIndex].targetHint}</em></p>
-                </div>
-              </div>
-
-              {/* Floating River Logs (Choices) */}
-              <div className="river-choices-grid">
-                {riverMissionData[riverIndex].options.map((opt, i) => {
-                  const isSelected = riverSelectedOpt === opt.text;
-                  let choiceClass = 'river-log-card';
-
-                  if (riverAnswered) {
-                    if (opt.isCorrect) choiceClass += ' correct';
-                    else if (isSelected) choiceClass += ' wrong';
-                  }
-
-                  return (
-                    <button
-                      key={i}
-                      className={choiceClass}
-                      onClick={() => handleRiverChoice(opt)}
-                      disabled={riverAnswered}
-                    >
-                      <span className="log-water-ripple"></span>
-                      <span className="log-icon">{opt.icon}</span>
-                      <strong className="log-text">{opt.text}</strong>
-                      <span className="log-sub">Toca para atrapar</span>
-                      {riverAnswered && opt.isCorrect && <span className="log-badge-correct">¡Atrapado! ✓</span>}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Feedback and next button */}
-              {riverFeedback && (
-                <div className={`river-feedback-banner ${riverFeedback.type}`}>
-                  <span>{riverFeedback.msg}</span>
-                  <button className="btn-river-next" onClick={handleNextRiver}>
-                    {riverIndex + 1 < riverMissionData.length ? 'Siguiente Corriente ➔' : 'Ver Resultado Fluvial 🏆'}
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="river-results-card text-center animate-fade-in">
-              <span className="river-end-icon">{riverLives > 0 ? '🌊' : '🛶'}</span>
-              <h3>{riverLives > 0 ? '¡Gran Navegante del Marañón!' : '¡Las corrientes te vencieron!'}</h3>
-              <p className="river-end-score">Puntaje final acumulado: <strong>{riverScore}</strong> pts</p>
-              <p className="river-end-desc">
-                {riverScore >= 450 
-                  ? '¡Dominas la corriente como los antiguos abuelos de Nauta! Tus reflejos con el vocabulario Kokama son admirables.' 
-                  : 'Sigue practicando en el río. Conocer las palabras del agua te convertirá en un maestro navegante.'}
-              </p>
-              <button className="btn-primary-amazon" onClick={handleRestartRiver}>
-                🔄 Volver a Navegar
-              </button>
-            </div>
-          )}
-        </div>
-      )}
+      {activeTab === 'rio' && <RiverCanoeGame />}
 
       {/* =========================================================================
           4. JUEGO NUEVO: ARMADOR SAGRADO (Constructor de Frases)
@@ -657,7 +561,7 @@ export default function GamesSection() {
                 <span className="puzzle-level-tag">
                   Frase {puzzleIndex + 1} de {sentencePuzzleData.length}
                 </span>
-                <button 
+                <button
                   className="btn-puzzle-hint"
                   onClick={() => setShowHint(!showHint)}
                 >
@@ -726,7 +630,7 @@ export default function GamesSection() {
                     <p className="assembled-lore">📜 <strong>Sabiduría:</strong> {currentPuzzle.lore}</p>
                   </div>
                   <div className="puzzle-success-actions">
-                    <button 
+                    <button
                       className="btn-puzzle-speak"
                       onClick={() => sounds.speak(currentPuzzle.words.join(' '), currentPuzzle.phonetic)}
                     >

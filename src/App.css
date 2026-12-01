@@ -5946,3 +5946,275 @@
         gap: 6px;
       }
     }
+
+    /* ── Minijuego Canoa en el Río (3er Minijuego) ── */
+    .canoe-game-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .canoe-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(5, 20, 14, 0.78);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .canoe-target-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .canoe-target-label {
+      font-size: 0.85rem;
+      color: var(--c-muted-text);
+      font-weight: 600;
+    }
+
+    .canoe-target-word {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--c-gold-400, #e9c46a);
+      background: rgba(233, 196, 106, 0.14);
+      border: 1px solid rgba(233, 196, 106, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .canoe-hud-metrics {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .canoe-score-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--c-jungle-emerald);
+      color: #a7f3d0;
+      font-size: 0.85rem;
+    }
+
+    .canoe-trap-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .canoe-stage-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      background: #0c3b2e;
+    }
+
+    .canoe-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 800 / 380;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .canoe-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 20, 14, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .canoe-overlay-icon {
+      font-size: 2.5rem;
+    }
+
+    .canoe-overlay h4 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--c-beige-50);
+      margin: 0;
+    }
+
+    .canoe-overlay p {
+      font-size: 0.92rem;
+      color: var(--c-cream-text);
+      max-width: 480px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .canoe-controls-hint {
+      font-size: 0.82rem !important;
+      color: var(--c-gold-400, #e9c46a) !important;
+    }
+
+    .canoe-footer-bar {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(11, 35, 25, 0.75);
+      border: 1px solid var(--border-glass);
+      text-align: center;
+    }
+
+    .canoe-status-text {
+      font-size: 0.84rem;
+      color: var(--c-muted-text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .canoe-hud-top {
+        padding: 10px 12px;
+      }
+
+      .canoe-target-word {
+        font-size: 0.98rem;
+      }
+
+      .canoe-canvas {
+        aspect-ratio: 4 / 3;
+      }
+
+      .canoe-overlay {
+        padding: 14px;
+        gap: 8px;
+      }
+
+      .canoe-overlay-icon {
+        font-size: 1.8rem;
+      }
+
+      .canoe-overlay h4 {
+        font-size: 1.1rem;
+      }
+
+      .canoe-overlay p {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* ── Botón opcional Sonido Natural de la Selva (Navbar superior derecha) ── */
+    .btn-ambient-jungle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 44, 32, 0.82);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: var(--c-beige-100);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ambient-jungle:hover {
+      border-color: var(--c-jungle-emerald);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .btn-ambient-jungle.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--c-jungle-emerald);
+      color: #6ee7b7;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    @media (max-width: 640px) {
+      .btn-ambient-jungle {
+        padding: 7px 10px;
+        font-size: 0.74rem;
+      }
+    }
+
+    /* ── Aviso de audios nativos arriba de Módulos Didácticos ── */
+    .learn-audio-notice {
+      max-width: 780px;
+      margin: 0 auto 24px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(233, 196, 106, 0.1);
+      border: 1px solid rgba(233, 196, 106, 0.32);
+      color: var(--c-beige-100);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .learn-audio-notice strong {
+      color: var(--c-gold-400, #e9c46a);
+    }
+
+    @media (max-width: 640px) {
+      .learn-audio-notice {
+        font-size: 0.78rem;
+        padding: 10px 12px;
+        margin-bottom: 18px;
+        align-items: flex-start;
+      }
+    }
+
+    /* ── Logo propio de Ikua en Navbar y Footer (circular) ── */
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(233, 196, 106, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+
+    .footer-logo-img {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(233, 196, 106, 0.65);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo-img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+
+      .footer-logo-img {
+        width: 64px;
+        height: 64px;
+      }
+    }

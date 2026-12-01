@@ -38,7 +38,11 @@ export default function Footer({ onNavigate }) {
           {/* Column 1: Brand and Mission */}
           <div className="footer-brand-col">
             <div className="footer-logo-row">
-              <span className="footer-logo-icon">🌿</span>
+              <img
+                src="/images/ikua-logo.jpg"
+                alt="Logo oficial de Ikua"
+                className="footer-logo-img"
+              />
               <h3 className="footer-brand-title">Ikua</h3>
             </div>
             <p className="footer-mission-text">

@@ -23,12 +23,13 @@ export default function KokamaAudioButton({
   const isPaused = isCurrent && status === 'paused';
   const hasAudio = Boolean(entry.audioFile);
 
+  // Si la palabra no tiene grabación real disponible, no mostrar botón de audio
+  if (!hasAudio) {
+    return null;
+  }
+
   const handleClick = (e) => {
     e.stopPropagation();
-    if (!hasAudio) {
-      setShowNotice((prev) => !prev);
-      return;
-    }
     toggleAudio(entry.id, entry.audioFile);
   };
 

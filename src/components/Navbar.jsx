@@ -50,13 +50,11 @@ export default function Navbar({ activeSection, onNavigate }) {
           }}
         >
           <div className="logo-icon-wrapper">
-            <svg viewBox="0 0 36 36" fill="none" className="brand-svg">
-              {/* Hoja y meandro de río amazónico estilizado */}
-              <path d="M18 3C9.7 3 3 9.7 3 18s6.7 15 15 15 15-6.7 15-15S26.3 3 18 3z" fill="#2d6a4f" opacity="0.18" />
-              <path d="M7 18C11 12 15 22 20 16C24 11 27 15 29 18" stroke="#52b788" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M18 6C23 11 25 17 21 24C17 29 11 28 8 23" stroke="#e9c46a" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
-              <circle cx="18" cy="18" r="3" fill="#e9c46a" />
-            </svg>
+            <img
+              src="/images/ikua-logo.jpg"
+              alt="Logo oficial de Ikua"
+              className="brand-logo-img"
+            />
           </div>
           <div className="brand-text">
             <span className="brand-title">Ikua</span>
@@ -71,8 +69,23 @@ export default function Navbar({ activeSection, onNavigate }) {
           {/* Solo botón principal CTA */}
         </nav>
 
-        {/* Solo botón Comenzar a aprender + Hamburger móvil */}
+        {/* Botón opcional sonido de la selva + CTA Comenzar a aprender + Hamburger móvil */}
         <div className="nav-actions">
+          <button
+            type="button"
+            className={`btn-ambient-jungle ${ambientActive ? 'active' : ''}`}
+            onClick={handleAmbientToggle}
+            title={ambientActive ? 'Silenciar sonido natural de la selva' : 'Reproducir sonido natural de la selva en bucle'}
+            aria-pressed={ambientActive}
+          >
+            <span className="ambient-icon">{ambientActive ? '🔊' : '🌴'}</span>
+            <span className="ambient-label">
+              {isMobile
+                ? (ambientActive ? 'Selva ON' : 'Selva')
+                : (ambientActive ? 'Selva: Activo' : 'Sonido Selva')}
+            </span>
+          </button>
+
           <button
             className="btn-primary-amazon nav-cta-btn"
             onClick={() => handleNavClick('aprender')}

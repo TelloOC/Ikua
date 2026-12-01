@@ -297,16 +297,13 @@ export default function LanguageInfo() {
               </div>
             )}
 
-            {/* Botón de Audio Clamor si existe */}
+            {/* Frase de resistencia lingüística */}
             {current.actionAudio && (
               <div className="reality-action-bar">
-                <button 
-                  className="btn-carousel-audio alert-btn-audio"
-                  onClick={() => sounds.speak(current.actionAudio.text, current.actionAudio.phonetic)}
-                >
-                  🔊 {current.actionAudio.label}
-                </button>
-                <span className="action-meta">Fonética indígena de resistencia</span>
+                <span className="btn-carousel-audio alert-btn-audio">
+                  🌿 <em>"{current.actionAudio.text}"</em>
+                </span>
+                <span className="action-meta">El kukama es nuestra verdadera lengua</span>
               </div>
             )}
 

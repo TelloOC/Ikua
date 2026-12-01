@@ -34,6 +34,13 @@ export default function LearnSection() {
 
   return (
     <section id="aprender" className="section-container learn-main-section">
+      <div className="learn-audio-notice" role="note">
+        <span>🎙️</span>
+        <span>
+          <strong>Nota sobre pronunciación:</strong> Algunos audios aún no están disponibles por la falta de grabaciones nativas con la pronunciación correcta en lengua Kokama.
+        </span>
+      </div>
+
       <div className="section-header">
         <span className="section-eyebrow">Módulos Didácticos</span>
         <h2 className="section-title">

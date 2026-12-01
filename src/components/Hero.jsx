@@ -7,10 +7,6 @@ export default function Hero({ onStartLearn, onExploreStories }) {
   const viewport = useViewport();
   const isMobile = viewport === 'mobile';
 
-  const handleListenWelcome = () => {
-    sounds.speak("Tsaniuri! Era kuemataka", "[tsa-nyu-ri e-ra kwe-ma-ta-ka]");
-  };
-
   const tickerPhrases = [
     { kokama: "Etse tseta ikua kumitsa kukama", spanish: "Yo quiero aprender a hablar kukama", phonetic: "[et-se tse-ta i-kwa ku-mi-tsa ku-ka-ma]" },
     { kokama: "Kukama aitsemekatun ini kumitsa", spanish: "El kukama es nuestra verdadera lengua", phonetic: "[ku-ka-ma ai-tse-me-ka-tun i-ni ku-mi-tsa]" },
@@ -69,14 +65,10 @@ export default function Hero({ onStartLearn, onExploreStories }) {
             )}
           </p>
 
-          {/* Interactive Welcome Audio Button */}
+          {/* Cultural Welcome Phrase */}
           <div className="hero-greeting-pill">
-            <button
-              className="greeting-audio-btn"
-              onClick={handleListenWelcome}
-              title="Escuchar saludo tradicional en Kokama"
-            >
-              <span className="audio-icon">🔊</span>
+            <div className="greeting-audio-btn greeting-static">
+              <span className="audio-icon">🌿</span>
               <span className="greeting-text">
                 {isMobile ? (
                   <><em>"Tsaniuri! Era kuemataka"</em></>
@@ -84,8 +76,7 @@ export default function Hero({ onStartLearn, onExploreStories }) {
                   <><em>"Tsaniuri! Era kuemataka"</em> (¡Bienvenido! Buen día)</>
                 )}
               </span>
-              <span className="greeting-tag">Escuchar</span>
-            </button>
+            </div>
           </div>
 
           {/* Call to Actions */}
@@ -118,53 +109,35 @@ export default function Hero({ onStartLearn, onExploreStories }) {
             <div className="hero-image-gradient-dark"></div>
 
             {/* Dynamic Interactive Card 1 */}
-            <div
-              className="floating-stat-card card-top"
-              onClick={() => sounds.speak("Ɨara", "[ɨ-a-ra]")}
-              title="Toca para escuchar 'Ɨara' (Canoa)"
-            >
+            <div className="floating-stat-card card-top">
               <span className="float-icon">🛶</span>
               <div>
                 <strong className="float-title">Gente del Agua · Ɨara</strong>
                 <p className="float-sub">Canoa tradicional en el río Marañón</p>
               </div>
-              <span className="float-audio-pill">🔊</span>
             </div>
 
             {/* Dynamic Interactive Card 2 */}
-            <div
-              className="floating-stat-card card-bottom"
-              onClick={() => sounds.speak("Aɨmanta", "[a-ɨ-man-ta]")}
-              title="Toca para escuchar 'Aɨmanta' (Otorongo)"
-            >
+            <div className="floating-stat-card card-bottom">
               <span className="float-icon">🐆</span>
               <div>
                 <strong className="float-title">Aɨmanta · El Otorongo</strong>
                 <p className="float-sub">Felino emblemático de la selva ('ɨwɨrati')</p>
               </div>
-              <span className="float-audio-pill">🔊</span>
             </div>
           </div>
 
-          {/* Mobile quick-audio chips (replaces hidden floating cards on small screens) */}
+          {/* Mobile quick-info chips */}
           {isMobile && (
             <div className="mobile-hero-audio-row">
-              <button
-                className="mobile-hero-audio-chip"
-                onClick={() => sounds.speak("Ɨara", "[ɨ-a-ra]")}
-              >
+              <div className="mobile-hero-audio-chip">
                 <span>🛶</span>
                 <span><strong>Ɨara</strong> · Canoa</span>
-                <span className="chip-speaker">🔊</span>
-              </button>
-              <button
-                className="mobile-hero-audio-chip"
-                onClick={() => sounds.speak("Aɨmanta", "[a-ɨ-man-ta]")}
-              >
+              </div>
+              <div className="mobile-hero-audio-chip">
                 <span>🐆</span>
                 <span><strong>Aɨmanta</strong> · Otorongo</span>
-                <span className="chip-speaker">🔊</span>
-              </button>
+              </div>
             </div>
           )}
         </div>
@@ -178,17 +151,14 @@ export default function Hero({ onStartLearn, onExploreStories }) {
         <div className="ticker-track">
           <div className="ticker-content">
             {tickerPhrases.concat(tickerPhrases).map((item, idx) => (
-              <button
+              <div
                 key={idx}
                 className="ticker-item-btn"
-                onClick={() => sounds.speak(item.kokama, item.phonetic)}
-                title="Haz clic para escuchar la frase en Kokama"
               >
                 <span className="ticker-kokama">{item.kokama}</span>
                 <span className="ticker-dot">•</span>
                 <span className="ticker-spanish">{item.spanish}</span>
-                <span className="ticker-audio-icon">🔊</span>
-              </button>
+              </div>
             ))}
           </div>
         </div>
