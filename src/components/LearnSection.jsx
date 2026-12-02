@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { categoriesData } from '../data/kokamaData';
 import { sounds } from '../utils/soundEngine';
 import { useViewport } from '../hooks/useViewport';
@@ -10,20 +11,37 @@ export default function LearnSection() {
   const isMobile = viewport === 'mobile';
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
 
+  // Bloquear scroll de fondo y permitir Escape cuando el módulo flotante móvil está abierto
+  useEffect(() => {
+    if (!isMobile || !selectedCategoryId) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedCategoryId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isMobile, selectedCategoryId]);
+
   const handleCardClick = (catId) => {
     sounds.playWoodClick();
     if (selectedCategoryId === catId) {
-      // Si ya está abierto, se pliega/oculta
       setSelectedCategoryId(null);
     } else {
-      // Se abre el módulo seleccionado
       setSelectedCategoryId(catId);
-      setTimeout(() => {
-        const detailEl = document.getElementById('modulo-interactivo-detalle');
-        if (detailEl) {
-          detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }, 100);
+      if (!isMobile) {
+        setTimeout(() => {
+          const detailEl = document.getElementById('modulo-interactivo-detalle');
+          if (detailEl) {
+            detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 100);
+      }
     }
   };
 
@@ -128,8 +146,8 @@ export default function LearnSection() {
         })}
       </div>
 
-      {/* Estructura Interna del Módulo Didáctico Activo (Visible únicamente al seleccionar) */}
-      {selectedCategoryId && (
+      {/* Estructura Interna del Módulo Didáctico Activo: flotante en celular, integrado en escritorio/tablet */}
+      {selectedCategoryId && !isMobile && (
         <div className="module-internal-wrapper">
           <LearnDetailSection 
             selectedCategoryId={selectedCategoryId}
@@ -138,6 +156,48 @@ export default function LearnSection() {
           />
         </div>
       )}
+
+      {selectedCategoryId && isMobile && typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="learn-mobile-modal-backdrop"
+            onClick={() => setSelectedCategoryId(null)}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div
+              className="learn-mobile-modal-shell"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="learn-mobile-modal-topbar">
+                <div className="learn-mobile-modal-title">
+                  <span>{categoriesData.find((c) => c.id === selectedCategoryId)?.icon}</span>
+                  <strong>{categoriesData.find((c) => c.id === selectedCategoryId)?.title}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="learn-mobile-modal-close"
+                  onClick={() => {
+                    sounds.playWoodClick();
+                    setSelectedCategoryId(null);
+                  }}
+                  aria-label="Cerrar módulo"
+                >
+                  ✕ Cerrar
+                </button>
+              </div>
+
+              <div className="learn-mobile-modal-body">
+                <LearnDetailSection
+                  selectedCategoryId={selectedCategoryId}
+                  onClose={() => setSelectedCategoryId(null)}
+                  onChangeCategory={handleChangeCategory}
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
